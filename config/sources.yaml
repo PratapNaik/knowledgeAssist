@@ -1,0 +1,37 @@
+# Example content sources for KnowledgeAssist
+# Add your own sources here or use the CLI: brief sources add
+
+sources:
+  - name: Ars Technica
+    type: rss
+    url: https://feeds.arstechnica.com/arstechnica/index
+    topic_tags:
+      - tech
+    priority: 0.8
+
+  - name: TechCrunch
+    type: rss
+    url: https://techcrunch.com/feed/
+    topic_tags:
+      - tech
+      - startups
+    priority: 0.7
+
+  - name: Hacker News Best
+    type: rss
+    url: https://hnrss.org/best
+    topic_tags:
+      - tech
+      - programming
+    priority: 0.9
+
+  # Example of a site source (requires scraping)
+  # - name: My Favorite Blog
+  #   type: site
+  #   url: https://example.com/latest-post
+  #   topic_tags:
+  #     - ai
+  #     - research
+  #   priority: 1.0
+  #   parser_hints:
+  #     article_selector: main article

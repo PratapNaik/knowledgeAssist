@@ -1,0 +1,43 @@
+report:
+  title: "My Daily Knowledge Brief"
+  author: "Me"
+  timezone: "UTC"
+  include_table_of_contents: true
+
+llm:
+  provider: openai               # one of: openai|anthropic|gemini|azure_openai|huggingface|together|ollama|none
+  model: gpt-4o-mini             # model name per provider
+  api_key_env: OPENAI_API_KEY    # environment variable holding the API key
+  base_url: null                 # optional override (e.g., Azure endpoint or self-hosted proxy)
+  max_tokens: 1024
+  temperature: 0.3
+
+sources: []  # Sources can be added via CLI or sync from sources.yaml
+
+sources_registry:
+  file: config/sources.yaml      # canonical list for easy editing/versioning
+  allow_overrides_in_db: true    # runtime adds/edits synced to SQLite
+
+prioritization:
+  topic_weights:
+    ai: 1.5
+    research: 1.2
+    tech: 1.1
+  diversity_penalty: 0.2
+  recency_half_life_hours: 36
+
+selection:
+  daily_item_limit: 10
+
+report_output:
+  format: pdf
+  template_path: templates/report.html
+  output_dir: reports/
+  email_enabled: false
+  email_to: null
+
+notifications:
+  preview: save_only
+  email: null
+  telegram_bot_token: null
+  chat_id: null
